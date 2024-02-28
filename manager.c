@@ -12,3 +12,15 @@ void add_student(int id, const char *name) {
     students[student_count].num_grades = 0;
     student_count++;
 }
+
+void add_grade(int id, float grade) {
+    for (int i = 0; i < student_count; i++) {
+        if (students[i].id == id) {
+            if (students[i].num_grades < MAX_GRADES) {
+                students[i].grades[students[i].num_grades] = grade;
+                students[i].num_grades++;
+            }
+            return;
+        }
+    }
+}
