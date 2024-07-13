@@ -24,3 +24,16 @@ void add_grade(int id, float grade) {
         }
     }
 }
+
+void display_student(int index) {
+    Student s = students[index];
+    printf("ID: %d | Name: %s | Grades:", s.id, s.name);
+    for (int j = 0; j < s.num_grades; j++)
+        printf(" %.1f", s.grades[j]);
+    printf("\n");
+}
+
+void display_all() {
+    for (int i = 0; i < student_count; i++)
+        display_student(i);
+}
