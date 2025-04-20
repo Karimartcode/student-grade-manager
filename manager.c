@@ -37,3 +37,12 @@ void display_all() {
     for (int i = 0; i < student_count; i++)
         display_student(i);
 }
+
+float calculate_average(int index) {
+    Student s = students[index];
+    if (s.num_grades == 0) return 0;
+    float sum = 0;
+    for (int i = 0; i < s.num_grades; i++)
+        sum += s.grades[i];
+    return sum / s.num_grades;
+}
