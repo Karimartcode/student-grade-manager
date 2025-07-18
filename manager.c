@@ -46,3 +46,21 @@ float calculate_average(int index) {
         sum += s.grades[i];
     return sum / s.num_grades;
 }
+
+float find_highest(int index) {
+    Student s = students[index];
+    if (s.num_grades == 0) return 0;
+    float max = s.grades[0];
+    for (int i = 1; i < s.num_grades; i++)
+        if (s.grades[i] > max) max = s.grades[i];
+    return max;
+}
+
+float find_lowest(int index) {
+    Student s = students[index];
+    if (s.num_grades == 0) return 0;
+    float min = s.grades[0];
+    for (int i = 1; i < s.num_grades; i++)
+        if (s.grades[i] < min) min = s.grades[i];
+    return min;
+}
