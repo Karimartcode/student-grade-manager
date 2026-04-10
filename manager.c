@@ -64,3 +64,15 @@ float find_lowest(int index) {
         if (s.grades[i] < min) min = s.grades[i];
     return min;
 }
+
+void sort_by_average() {
+    for (int i = 0; i < student_count - 1; i++) {
+        for (int j = 0; j < student_count - i - 1; j++) {
+            if (calculate_average(j) < calculate_average(j + 1)) {
+                Student temp = students[j];
+                students[j] = students[j + 1];
+                students[j + 1] = temp;
+            }
+        }
+    }
+}
